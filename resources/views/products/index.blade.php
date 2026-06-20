@@ -11,11 +11,17 @@
 
 <body class="p-4">
     @include('navbar')
-    <h1 class="text-2xl font-bold mb-5">Daftar Produk</h1>
-    <button onclick="toggle_modal()"
-        class="bg-blue-500 text-white px-4 py-2 rounded-2xl">
+    <div class="flex gap-2 mb-5">
+        <button onclick="toggle_modal()"
+        class="bg-blue-500 text-white px-4 py-2 rounded">
         + Tambah Item
     </button>
+    <a href="{{route('products.pdf')}}" class="bg-red-500 text-white px-4 py-2 rounded font-medium flex items-center gap-1 hover:bg-red-700 transition">
+        <span class="material-icons text-sm">picture_as_pdf</span> Simpan sebagai pdf
+    </a>
+    </div>
+    <h1 class="text-2xl font-bold mb-5">Daftar Produk</h1>
+    
 
     <table class="table-auto w-full mt-5">
         <thead>
