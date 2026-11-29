@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
         // buat 1 akun
         User::create([
             'name' => 'Admin Toko',
-            'email' => 'admin@mytoko.com',
+            'email' => 'admin@stok.com',
             'password' => Hash::make('admin123'),
         ]);
     }

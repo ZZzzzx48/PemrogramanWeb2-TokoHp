@@ -1,27 +1,56 @@
-<html>
+<!DOCTYPE html>
+<html lang="id">
 <head>
-    <title>Login MyFlorist</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login StokProduk</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
+<body class="min-h-screen bg-gradient-to-br from-blue-700 via-indigo-700 to-cyan-500 flex items-center justify-center p-6">
 
-<body class="bg-gray-100 flex items-center justify-center h-screen">
-    <div class="bg-white p-6 rounded-2xl shadow-md w-80">
-        <h2 class="text-2xl font-bold mb-4 text-center">Login MyToko</h2>
-        <form action="{{route('login.process')}}" method="post">
-        @csrf
-        <label for="email" class="text-sm">Email</label>
-        <input type="email" name="email" class="w-full border p-2 mb-3 rounded-2xl" required>
+<div class="w-full max-w-5xl bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
 
-        <label for="password" class="text-sm">Password</label>
-        <input type="Password" name="password" class="w-full border p-2 mb-3 rounded-2xl" required>
+<div class="hidden md:flex flex-col justify-center items-center text-white p-10">
+    <span class="material-icons text-8xl mb-5">inventory</span>
+    <h1 class="text-4xl font-bold">StokProduk</h1>
+    <p class="mt-4 text-center opacity-90">
+        Sistem Manajemen Stok
+    </p>
+</div>
 
-        <button type="submit" class="bg-blue-500 text-white w-full py-2 rounded-2xl">
-    Login
-    </button>
-    </form>
-        @error('login_error')
-            <p class="text-red-500 text-sm mb-3 text-center">{{ $message }}</p>
-        @enderror
+<div class="bg-white p-10">
+    <h2 class="text-3xl font-bold text-gray-800">Welcome Back 👋</h2>
+    <p class="text-gray-500 mb-8">Silakan login untuk melanjutkan.</p>
+
+    @error('login_error')
+    <div class="bg-red-100 border border-red-300 text-red-600 rounded-xl p-3 mb-4">
+        {{ $message }}
     </div>
+    @enderror
+
+    <form action="{{ route('login.process') }}" method="POST">
+        @csrf
+
+        <label class="font-semibold text-gray-600">Email</label>
+        <div class="flex items-center border rounded-xl mt-2 mb-5 px-3">
+            <span class="material-icons text-gray-400">mail</span>
+            <input type="email" name="email" required class="w-full p-3 outline-none">
+        </div>
+
+        <label class="font-semibold text-gray-600">Password</label>
+        <div class="flex items-center border rounded-xl mt-2 mb-6 px-3">
+            <span class="material-icons text-gray-400">lock</span>
+            <input type="password" name="password" required class="w-full p-3 outline-none">
+        </div>
+
+        <button class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-3 rounded-xl font-bold shadow-lg">
+            LOGIN
+        </button>
+    </form>
+</div>
+
+</div>
+
 </body>
 </html>
